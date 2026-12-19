@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyhaven Circuit — a pocket flight game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="sky" width="1280" height="800" aria-label="Skyhaven Circuit flight game canvas"></canvas>
+
+  <section id="briefing" aria-label="Mission briefing">
+    <div class="panel">
+      <p class="kicker">SKYHAVEN FLYING CLUB · EST. 1962</p>
+      <h1>Skyhaven Circuit</h1>
+      <p class="lede">Thread the golden rings around the island, mind your fuel,
+        then bring the little Kestrel home to runway 36. Gentle hands win:
+        throttle and turn discipline beat heroics.</p>
+      <div class="missions" role="group" aria-label="Choose a sortie">
+        <button class="mission" data-mission="rings" type="button">
+          <strong>1 · Ring Run</strong>
+          <span>8 rings around the island, then land. The full circuit.</span>
+        </button>
+        <button class="mission" data-mission="coast" type="button">
+          <strong>2 · Coast Patrol</strong>
+          <span>Low checkpoints past the lighthouse and turbines. Less fuel.</span>
+        </button>
+        <button class="mission" data-mission="approach" type="button">
+          <strong>3 · Final Approach</strong>
+          <span>Short final in a crosswind. Grease it onto runway 36.</span>
+        </button>
+      </div>
+      <div class="controls">
+        <div><kbd>Mouse</kbd> steer pitch &amp; roll</div>
+        <div><kbd>←</kbd><kbd>→</kbd> roll · <kbd>↑</kbd><kbd>↓</kbd> pitch</div>
+        <div><kbd>W</kbd>/<kbd>S</kbd> throttle · <kbd>F</kbd> flaps · <kbd>G</kbd> gear</div>
+        <div><kbd>C</kbd> cockpit/chase · <kbd>P</kbd> pause · <kbd>M</kbd> mute · <kbd>R</kbd> restart</div>
+      </div>
+      <button id="launch" type="button">Take off — Ring Run</button>
+      <p class="fine">Keyboard + mouse · works fully offline · no downloads, just flying.</p>
+    </div>
+  </section>
+
+  <section id="debrief" hidden aria-label="Flight debrief">
+    <div class="panel small">
+      <p class="kicker" id="debrief-kicker">DEBRIEF</p>
+      <h2 id="debrief-title">Flight complete</h2>
+      <p id="debrief-body"></p>
+      <div id="debrief-stats"></div>
+      <button id="again" type="button">Fly again</button>
+      <button id="tomenu" type="button" class="ghost">Back to briefing</button>
+    </div>
+  </section>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+/* Skyhaven Circuit — page chrome around the canvas. The game itself is
+   drawn on the canvas; these styles only dress the briefing/debrief cards. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: #0b2239;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  color: #eaf6ff;
+  overflow: hidden;
+}
+#stage { position: fixed; inset: 0; display: grid; place-items: center; }
+#sky {
+  width: min(100vw, calc(100vh * 1.6));
+  height: min(100vh, calc(100vw / 1.6));
+  display: block;
+  background: linear-gradient(#79c4f2, #ffe2ae);
+  cursor: crosshair;
+}
+#briefing, #debrief {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 38%, rgba(6,32,54,.18), rgba(4,22,40,.62));
+  padding: 18px;
+}
+#briefing[hidden], #debrief[hidden] { display: none; }
+.panel {
+  width: min(760px, 94vw);
+  max-height: 94vh; overflow: auto;
+  background: linear-gradient(165deg, rgba(10,42,70,.94), rgba(7,28,50,.96));
+  border: 1px solid rgba(125,211,252,.45);
+  border-radius: 18px;
+  padding: 26px 30px 22px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.panel.small { width: min(520px, 94vw); text-align: center; }
+.kicker {
+  margin: 0 0 6px; letter-spacing: .32em; font-size: 11px; font-weight: 700;
+  color: #fbbf24;
+}
+h1 { margin: 0 0 8px; font-size: 46px; line-height: 1.02; letter-spacing: -.01em; }
+h2 { margin: 0 0 8px; font-size: 34px; }
+.lede { margin: 0 0 18px; font-size: 16px; line-height: 1.5; color: #cfe9fb; }
+.missions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.mission {
+  text-align: left; cursor: pointer;
+  background: rgba(14,60,96,.72); color: #eaf6ff;
+  border: 1px solid rgba(125,211,252,.35); border-radius: 12px;
+  padding: 12px 13px; font: inherit;
+  transition: border-color .15s, background .15s, transform .15s;
+}
+.mission strong { display: block; font-size: 15px; margin-bottom: 5px; color: #fde68a; }
+.mission span { font-size: 12.5px; line-height: 1.45; color: #b9d9ef; }
+.mission:hover { transform: translateY(-1px); border-color: #fbbf24; }
+.mission.picked { background: rgba(146,90,8,.5); border-color: #fbbf24; }
+.controls {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px;
+  font-size: 13.5px; color: #cfe9fb; margin-bottom: 18px;
+}
+kbd {
+  display: inline-block; min-width: 20px; text-align: center;
+  padding: 1px 6px; margin-right: 2px;
+  background: #123a5c; border: 1px solid #2c6391; border-bottom-width: 3px;
+  border-radius: 5px; font: 700 12px ui-monospace, monospace; color: #fff;
+}
+#launch, #again {
+  width: 100%; cursor: pointer; border: 0; border-radius: 12px;
+  padding: 14px 18px; font: 800 18px inherit; letter-spacing: .02em;
+  color: #231303; background: linear-gradient(#fcd34d, #f59e0b);
+  box-shadow: 0 8px 24px rgba(245,158,11,.35);
+}
+#launch:hover, #again:hover { filter: brightness(1.07); }
+#tomenu {
+  width: 100%; margin-top: 9px; cursor: pointer;
+  padding: 11px 18px; font: 700 15px inherit;
+  color: #cfe9fb; background: transparent;
+  border: 1px solid rgba(125,211,252,.5); border-radius: 12px;
+}
+.fine { margin: 12px 0 0; text-align: center; font-size: 12px; color: #8fb8d4; }
+#debrief-body { line-height: 1.55; color: #cfe9fb; }
+#debrief-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0;
+}
+#debrief-stats div {
+  background: rgba(14,60,96,.7); border: 1px solid rgba(125,211,252,.3);
+  border-radius: 10px; padding: 9px 4px;
+}
+#debrief-stats b { display: block; font-size: 20px; color: #fde68a; }
+#debrief-stats span { font-size: 10.5px; letter-spacing: .14em; color: #9fc6e2; }
+#toast {
+  position: absolute; left: 50%; top: 12%; transform: translateX(-50%);
+  padding: 9px 20px; border-radius: 999px; pointer-events: none;
+  background: rgba(7,30,52,.82); border: 1px solid rgba(251,191,36,.65);
+  color: #fde68a; font-weight: 800; font-size: 17px; letter-spacing: .03em;
+  opacity: 0; transition: opacity .25s;
+}
+#toast.show { opacity: 1; }
+@media (max-width: 720px) {
+  h1 { font-size: 34px; }
+  .missions { grid-template-columns: 1fr; }
+  .controls { grid-template-columns: 1fr; }
+}
